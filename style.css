@@ -1,0 +1,221 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.game-container {
+    max-width: 700px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 30px;
+    padding: 25px;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    color: #ffd966;
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #ccc;
+    font-size: 0.85rem;
+}
+
+/* Stats Section */
+.stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.stat-card {
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 15px;
+    padding: 12px 20px;
+    text-align: center;
+    flex: 1;
+    backdrop-filter: blur(5px);
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.7rem;
+    color: #aaa;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #ffd966;
+}
+
+/* Game Info */
+.game-info {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.status {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.status.waiting {
+    color: #ffaa66;
+}
+
+.status.watch {
+    color: #66ff66;
+}
+
+.status.remember {
+    color: #ffd966;
+}
+
+.status.input {
+    color: #66ccff;
+}
+
+.instructions {
+    font-size: 0.8rem;
+    color: #aaa;
+}
+
+/* Grid */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    aspect-ratio: 1 / 1;
+    margin-bottom: 25px;
+}
+
+.grid-cell {
+    background: rgba(30, 30, 60, 0.8);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    aspect-ratio: 1 / 1;
+}
+
+.grid-cell:hover {
+    background: rgba(50, 50, 90, 0.9);
+    transform: scale(1.02);
+}
+
+.grid-cell.flash {
+    background: #ffd966;
+    box-shadow: 0 0 20px rgba(255, 217, 102, 0.8);
+    transform: scale(0.98);
+}
+
+.grid-cell.correct-click {
+    background: #66ff66;
+    animation: correctPulse 0.2s ease;
+}
+
+.grid-cell.wrong-click {
+    background: #ff4444;
+    animation: wrongShake 0.2s ease;
+}
+
+@keyframes correctPulse {
+    0% { transform: scale(1); background: #66ff66; }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes wrongShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.start-btn {
+    background: #4caf50;
+    color: white;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.start-btn:hover {
+    background: #66bb6a;
+    transform: translateY(-2px);
+}
+
+.reset-btn {
+    background: #ff5722;
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 87, 34, 0.3);
+}
+
+.reset-btn:hover {
+    background: #ff7043;
+    transform: translateY(-2px);
+}
+
+/* Feedback */
+.feedback {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    min-height: 60px;
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    color: #ddd;
+}
+
+/* Level indicator */
+.level-up {
+    animation: levelUp 0.5s ease;
+}
+
+@keyframes levelUp {
+    0% { transform: scale(1); color: #ffd966; }
+    50% { transform: scale(1.1); color: #ffaa44; }
+    100% { transform: scale(1); color: #ffd966; }
+}

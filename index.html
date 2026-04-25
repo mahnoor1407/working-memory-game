@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Working Memory Grid | HCI Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>🧠 Working Memory Grid</h1>
+            <p>Remember the highlighted square(s) — then click them!</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-card">
+                <span class="stat-label">Score</span>
+                <span class="stat-value" id="score">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Level</span>
+                <span class="stat-value" id="level">1</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Lives</span>
+                <span class="stat-value" id="lives">❤️❤️❤️</span>
+            </div>
+        </div>
+
+        <div class="game-info">
+            <div id="gameStatus" class="status waiting">Watch the grid...</div>
+            <div id="instructions" class="instructions">⭐ Squares will flash. Click them in order!</div>
+        </div>
+
+        <!-- Game Grid -->
+        <div class="grid" id="grid">
+            <!-- 3x3 grid created by JavaScript -->
+        </div>
+
+        <div class="controls">
+            <button id="startBtn" class="start-btn">🎮 Start Game</button>
+            <button id="resetBtn" class="reset-btn">🔄 Reset</button>
+        </div>
+
+        <div class="feedback" id="feedback"></div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
